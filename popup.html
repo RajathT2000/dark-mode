@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Dark Mode</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" fill="currentColor"/>
+      </svg>
+      <h1>Smart Dark Mode</h1>
+    </div>
+
+    <div class="toggle-section">
+      <div class="toggle-container">
+        <label class="toggle-switch">
+          <input type="checkbox" id="darkModeToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="status" id="statusText">Checking...</p>
+    </div>
+
+    <div class="controls-section">
+      <!-- Filter Preset Selector -->
+      <div class="control-group">
+        <label class="control-label">Filter Preset</label>
+        <select id="filterPreset" class="select-input">
+          <option value="classic">Classic Dark</option>
+          <option value="sepia">Sepia Dark</option>
+          <option value="high-contrast">High Contrast</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+
+      <!-- Brightness Control -->
+      <div class="control-group">
+        <label class="control-label">
+          Brightness: <span id="brightnessValue">100</span>%
+        </label>
+        <input type="range" id="brightnessSlider" class="slider-input" min="50" max="150" value="100">
+      </div>
+
+      <!-- Contrast Control -->
+      <div class="control-group">
+        <label class="control-label">
+          Contrast: <span id="contrastValue">100</span>%
+        </label>
+        <input type="range" id="contrastSlider" class="slider-input" min="50" max="150" value="100">
+      </div>
+
+      <!-- Scheduled Dark Mode -->
+      <div class="control-group">
+        <label class="control-label checkbox-label">
+          <input type="checkbox" id="scheduledToggle">
+          <span>Scheduled Dark Mode</span>
+        </label>
+        <div id="scheduleSettings" class="schedule-settings" style="display: none;">
+          <select id="scheduleType" class="select-input">
+            <option value="sunset">Sunset to Sunrise</option>
+            <option value="custom">Custom Hours</option>
+          </select>
+          <div id="customHours" class="custom-hours" style="display: none;">
+            <input type="time" id="startTime" class="time-input" value="18:00">
+            <span>to</span>
+            <input type="time" id="endTime" class="time-input" value="06:00">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
